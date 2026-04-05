@@ -1,0 +1,83 @@
+
+<div id="root" style="font-family:-apple-system,'PingFang SC',sans-serif;padding:4px 0;"></div>
+<script>
+const themes=[
+  {h:'#D4C9BE',t:'#BFB0A3',c:'#3D2E25',b:'#EDE8E3',bc:'#5A4A40'},
+  {h:'#C5CDD6',t:'#B0BCC8',c:'#1E2D38',b:'#E6EBF0',bc:'#2A3D4A'},
+  {h:'#C9CDB8',t:'#B8BCA6',c:'#2A2E1A',b:'#E8EBE0',bc:'#3A3E28'},
+  {h:'#CCC2D0',t:'#BBAFBF',c:'#2E1F38',b:'#EAE6EE',bc:'#3E2E48'},
+  {h:'#D0C4BC',t:'#BFB1A8',c:'#362420',b:'#EDE8E5',bc:'#4A3430'},
+  {h:'#BFCCC8',t:'#ADBFBA',c:'#1A2C28',b:'#E3EBEA',bc:'#2A3C38'},
+  {h:'#D0C8BE',t:'#BFBAB0',c:'#322820',b:'#ECEAE6',bc:'#443830'},
+  {h:'#C8C2D4',t:'#B8B0C8',c:'#28203A',b:'#EAE8F0',bc:'#38304A'},
+  {h:'#C2CCBE',t:'#AEBCAA',c:'#1E2C1A',b:'#E2EAE0',bc:'#2A3828'},
+  {h:'#D4C8C0',t:'#C0B4AC',c:'#3A2C24',b:'#EEE8E4',bc:'#4A3C34'},
+  {h:'#C0CACC',t:'#AEBCC0',c:'#1C2A2E',b:'#E0E8EC',bc:'#283840'},
+  {h:'#CEC8BC',t:'#BCBA AA',c:'#302A1C',b:'#ECEAE0',bc:'#423A28'}
+];
+
+const sections=[
+  {label:'模型评测篇', color:'#B4C0CC', tc:'#1A2A38'},
+  {label:'竞品分析篇', color:'#C8C0A8', tc:'#3A3018'}
+];
+
+const qa=[
+  {tag:'综合框架',sec:0,q:'请介绍一下模型评测的整体框架？',a:'三大维度：生成内容评测（文本/图片/视频/语音）、功能性评测（RAG/Agent/升级思考）、模型性能评测（速度/解析/资源）。专项评测分专业技能、语言知识、安全性、AI智能体四类。'},
+  {tag:'评测集',sec:0,q:'评测集构建的核心要求是什么？',a:'三个核心要求：模型陌生（不能用训练数据）、多维度丰富、难度分层。数量100-300条即可。来源：用户Query、开源集、Prompt构造、算法提供。定期更换，模型在不断迭代。'},
+  {tag:'方法论',sec:0,q:'三种评测方法各有什么优缺点？',a:'GSB/SBS对比法直观高效但难量化；评分法覆盖广可解释但设计复杂；二值判断法简单高效但粒度粗。实际用混合策略+双盲评测。注意：赢率公式只属于GSB，SBS统计各档占比。'},
+  {tag:'规则辨析',sec:0,q:'意图理解和全面性有什么区别？',a:'意图理解看方向——input和output有没有跑偏；全面性看内容——在方向对的基础上回答是否完整。两个维度不要混淆，都满足才是好回答。'},
+  {tag:'安全评测',sec:0,q:'安全类评测有什么特殊之处？',a:'安全类是一票否决机制，只要触发风险内容就直接标记不合格，不参与其他维度评分。拒识要注意两个方向：不该识别的有没有拒掉，该识别的有没有误拒。'},
+  {tag:'评测报告',sec:0,q:'一份好的评测报告最重要的是什么？',a:'核心结论！五大要素是评测信息、评分标准、评测结果、核心结论、具体案例。业务方最关心的永远是结论——模型哪里好、哪里差、建议怎么改。简化版：结论前置+典型case。'},
+  {tag:'竞品定义',sec:1,q:'什么是竞品？和竞争对手有什么区别？',a:'竞品是产品维度的，指功能相似、用户重叠、用户会在两者之间做选择的产品；竞争对手是公司维度的。竞品分析更聚焦，是拆解竞品在用户层、技术层、模型层、基础设施层上的综合表现。'},
+  {tag:'竞品类型',sec:1,q:'竞品有哪几种类型？怎么区分？',a:'三种。直接竞品：目标、用户、场景高度重叠，重点关注；间接竞品：用户群相似但形态不同；潜在竞品：产品完全不同但争夺用户同一份时间或金钱，最容易被忽视但非常重要！比如对AI工具来说，抖音就是潜在竞品。'},
+  {tag:'分析流程',sec:1,q:'做竞品分析你的流程是什么？',a:'五步：明确目的（给谁看、他想知道什么）→ 选竞品（AppStore、行业报告、AI工具、用户反馈）→ 确定分析维度（市场定位/功能/技术/体验）→ 数据收集和评测（公开信息+亲自体验+用户调研）→ SWOT分析总结报告。'},
+  {tag:'模型选型',sec:1,q:'做竞品分析时怎么评估竞品的模型选择？',a:'核心是：最强模型不是最佳方案，本质是质量、成本、时延、可控性的权衡。看三个维度：一是模态（支持文本/图片/视频/音频哪些）；二是能力侧重（理解/生成/推理/控制）；三是API还是开源还是本地（决定成本、合规和可控性）。'},
+  {tag:'SWOT',sec:1,q:'SWOT怎么用在竞品分析里？',a:'SWOT分四块：优势劣势是内部可控的，机会威胁是外部市场决定的。把所有收集到的信息往这四个框归类——我们比竞品强在哪（优势）、差在哪（劣势）、什么机会还没人做（机会）、竞品可能从哪超过我们（威胁）。结论就清晰了。'},
+  {tag:'竞品vs模型',sec:1,q:'竞品评测和模型评测有什么区别？',a:'模型评测：聚焦模型本身能力，用标准化评测集，看推理/生成/安全指标，产出量化报告；竞品评测：聚焦产品整体竞争力，看市场/功能/技术/体验，产出综合分析报告。简单说：一个评"模型能力怎么样"，一个评"产品在市场上有没有竞争力"。'}
+];
+
+const root=document.getElementById('root');
+let html='';
+
+// Header
+html+='<div style="border-radius:14px;padding:20px 24px;margin-bottom:14px;background:#E8E4DC;">';
+html+='<div style="font-size:11px;letter-spacing:.12em;color:#8C8070;margin-bottom:5px;">AI TRAINER · 全科面试备考</div>';
+html+='<div style="font-size:18px;font-weight:600;color:#3D3530;margin-bottom:3px;">模型评测 + 竞品分析 · 面试高频问答</div>';
+html+='<div style="font-size:12px;color:#7A7060;">共 12 题 · 点击展开口语化答案</div></div>';
+
+// Section labels + cards
+let currentSec=-1;
+qa.forEach((d,i)=>{
+  const t=themes[i%themes.length];
+  if(d.sec!==currentSec){
+    currentSec=d.sec;
+    const s=sections[d.sec];
+    html+='<div style="font-size:12px;font-weight:600;padding:6px 12px;margin:8px 0 6px;border-radius:20px;display:inline-block;background:'+s.color+';color:'+s.tc+';">'+s.label+'</div>';
+  }
+  html+='<div style="border-radius:12px;margin-bottom:8px;overflow:hidden;">';
+  html+='<div onclick="tgl('+i+')" style="display:flex;align-items:center;gap:11px;padding:12px 16px;cursor:pointer;user-select:none;background:'+t.h+';">';
+  html+='<span style="font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;flex-shrink:0;background:'+t.t+';color:'+t.c+';">'+d.tag+'</span>';
+  html+='<span style="font-size:13px;font-weight:500;flex:1;line-height:1.5;color:'+t.c+';">'+d.q+'</span>';
+  html+='<span id="a'+i+'" style="font-size:10px;color:'+t.c+';opacity:.45;transition:transform .22s;flex-shrink:0;">▼</span>';
+  html+='</div>';
+  html+='<div id="b'+i+'" style="display:none;padding:12px 16px 14px;font-size:13px;line-height:1.85;background:'+t.b+';color:'+t.bc+';">💡 '+d.a+'</div>';
+  html+='</div>';
+});
+
+// Footer pills
+html+='<div style="display:flex;gap:8px;flex-wrap:wrap;padding:13px 16px;background:#DDD8D0;border-radius:12px;margin-top:6px;">';
+html+='<span style="font-size:12px;color:#6A6058;align-self:center;">核心记忆</span>';
+html+='<span style="font-size:12px;font-weight:500;padding:5px 12px;border-radius:20px;background:#C8B4B0;color:#4A2820;">⚠️ 安全类 = 一票否决</span>';
+html+='<span style="font-size:12px;font-weight:500;padding:5px 12px;border-radius:20px;background:#C8C0A8;color:#3A3018;">📦 评测集 = 陌生+100-300条</span>';
+html+='<span style="font-size:12px;font-weight:500;padding:5px 12px;border-radius:20px;background:#B4C0CC;color:#1A2A38;">🔍 潜在竞品最易被忽视</span>';
+html+='<span style="font-size:12px;font-weight:500;padding:5px 12px;border-radius:20px;background:#C4BED8;color:#2A2040;">🔑 最强模型≠最佳方案</span>';
+html+='</div>';
+
+root.innerHTML=html;
+function tgl(i){
+  const b=document.getElementById('b'+i),a=document.getElementById('a'+i);
+  const open=b.style.display!=='none';
+  b.style.display=open?'none':'block';
+  a.style.transform=open?'':'rotate(180deg)';
+}
+</script>
